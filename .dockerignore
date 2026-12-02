@@ -16,3 +16,4 @@ terraform/
 .vscode/
 htmlcov/
 .env.*
+.mypy_cache/
