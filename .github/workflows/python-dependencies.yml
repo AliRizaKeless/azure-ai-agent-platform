@@ -47,13 +47,14 @@ jobs:
         run: timeout 120s python -m pip_audit -r requirements.txt
       - name: Confirm security audit passed
         run: echo "Security audit completed successfully"
-      - run: pip list --format=columns
+      - run: python -m pip list --format=columns
       - name: Report security audit failure
         if: ${{ failure() && steps.security_audit.outcome == 'failure' }}
         run: echo "Security audit failed - check workflow logs." >> "$GITHUB_STEP_SUMMARY"
       - name: Report security audit success
         if: ${{ steps.security_audit.outcome == 'success' }}
         run: echo "Python dependency security audit passed." >> "$GITHUB_STEP_SUMMARY"
+
 
 
 
