@@ -39,7 +39,7 @@ jobs:
       - run: test -f requirements.txt
       - run: python -m pip install --upgrade pip
       - run: python -m compileall -q app
-      - run: python -m pip install --no-input -r requirements.txt
+      - run: python -m pip install --no-input --timeout 30 -r requirements.txt
       - run: python -m pip check
       - run: python -m pip install pip-audit
       - name: Audit Python dependencies
@@ -54,6 +54,7 @@ jobs:
       - name: Report security audit success
         if: ${{ steps.security_audit.outcome == 'success' }}
         run: echo "Python dependency security audit passed." >> "$GITHUB_STEP_SUMMARY"
+
 
 
 
