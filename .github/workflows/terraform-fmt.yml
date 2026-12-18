@@ -37,7 +37,8 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
       - run: terraform fmt -check -recursive terraform
       - run: terraform -chdir=terraform init -backend=false -lockfile=readonly
-      - run: terraform -chdir=terraform validate
+      - run: terraform -chdir=terraform validate -no-color
+
 
 
 
