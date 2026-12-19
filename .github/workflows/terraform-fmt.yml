@@ -36,8 +36,9 @@ jobs:
           persist-credentials: false
       - uses: hashicorp/setup-terraform@v3
       - run: terraform fmt -check -recursive terraform
-      - run: terraform -chdir=terraform init -backend=false -lockfile=readonly
+      - run: terraform -chdir=terraform init -no-color -backend=false -lockfile=readonly
       - run: terraform -chdir=terraform validate -no-color
+
 
 
 
