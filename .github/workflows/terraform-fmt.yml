@@ -25,6 +25,7 @@ on:
 env:
   TF_INPUT: "false"
   TF_IN_AUTOMATION: "true"
+  CHECKPOINT_DISABLE: "1"
 
 jobs:
   format:
@@ -40,6 +41,7 @@ jobs:
       - run: terraform -chdir=terraform init -no-color -backend=false -lockfile=readonly
       - run: terraform -chdir=terraform providers
       - run: terraform -chdir=terraform validate -no-color
+
 
 
 
