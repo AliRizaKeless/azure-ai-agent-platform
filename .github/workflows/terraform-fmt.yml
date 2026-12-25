@@ -42,9 +42,15 @@ jobs:
         run: |
           mkdir -p "$HOME/.terraform.d/plugin-cache"
           echo "TF_PLUGIN_CACHE_DIR=$HOME/.terraform.d/plugin-cache" >> "$GITHUB_ENV"
+      - name: Cache Terraform providers
+        uses: actions/cache@v4
+        with:
+          path: ~/.terraform.d/plugin-cache
+          key: terraform-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('terraform/.terraform.lock.hcl') }}
       - run: terraform -chdir=terraform init -no-color -backend=false -lockfile=readonly
       - run: terraform -chdir=terraform providers
       - run: terraform -chdir=terraform validate -no-color
+
 
 
 
