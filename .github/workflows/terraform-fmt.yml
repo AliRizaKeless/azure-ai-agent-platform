@@ -47,9 +47,12 @@ jobs:
         with:
           path: ~/.terraform.d/plugin-cache
           key: terraform-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('terraform/.terraform.lock.hcl') }}
+          restore-keys: |
+            terraform-${{ runner.os }}-${{ runner.arch }}-
       - run: terraform -chdir=terraform init -no-color -backend=false -lockfile=readonly
       - run: terraform -chdir=terraform providers
       - run: terraform -chdir=terraform validate -no-color
+
 
 
 
