@@ -71,3 +71,5 @@ jobs:
 
 
 
+      - name: Report Terraform validation success
+        run: echo "Terraform validation passed." >> "$GITHUB_STEP_SUMMARY"
