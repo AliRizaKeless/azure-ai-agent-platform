@@ -71,8 +71,11 @@ jobs:
 
 
 
+      - name: Generate Terraform validation report
+        run: terraform -chdir=terraform validate -json > terraform-validation.json
       - name: Report Terraform validation success
         run: echo "Terraform validation passed." >> "$GITHUB_STEP_SUMMARY"
       - name: Report Terraform CI failure
         if: failure()
         run: echo "Terraform CI checks failed. Review workflow logs." >> "$GITHUB_STEP_SUMMARY"
+
