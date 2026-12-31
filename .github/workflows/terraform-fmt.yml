@@ -78,11 +78,13 @@ jobs:
         with:
           name: terraform-validation
           path: terraform-validation.json
+          if-no-files-found: error
           retention-days: 7
       - name: Report Terraform validation success
         run: echo "Terraform validation passed." >> "$GITHUB_STEP_SUMMARY"
       - name: Report Terraform CI failure
         if: failure()
         run: echo "Terraform CI checks failed. Review workflow logs." >> "$GITHUB_STEP_SUMMARY"
+
 
 
