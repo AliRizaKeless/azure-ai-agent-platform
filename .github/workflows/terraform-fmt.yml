@@ -76,7 +76,7 @@ jobs:
       - name: Upload Terraform validation report
         uses: actions/upload-artifact@v4
         with:
-          name: terraform-validation
+          name: terraform-validation-${{ github.sha }}
           path: terraform-validation.json
           if-no-files-found: error
           retention-days: 7
@@ -85,6 +85,7 @@ jobs:
       - name: Report Terraform CI failure
         if: failure()
         run: echo "Terraform CI checks failed. Review workflow logs." >> "$GITHUB_STEP_SUMMARY"
+
 
 
 
